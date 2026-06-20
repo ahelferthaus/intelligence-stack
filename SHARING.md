@@ -37,7 +37,15 @@ This repo includes a GitHub Pages workflow at:
 .github/workflows/deploy-pages.yml
 ```
 
-After pushing to `main`, enable GitHub Pages in the GitHub repo settings with source set to "GitHub Actions". The expected review URL is:
+After pushing to `main`, enable GitHub Pages in the GitHub repo settings with source set to **GitHub Actions**. If the source is set to "Deploy from a branch", GitHub Pages will serve the repository root and show "File not found" because the Vite app is built from `app/dist`.
+
+Settings path:
+
+```text
+GitHub repo > Settings > Pages > Build and deployment > Source > GitHub Actions
+```
+
+The expected review URL is:
 
 ```text
 https://ahelferthaus.github.io/PWRX/
