@@ -15,74 +15,92 @@ function createSeededRandom(seed = 123456789) {
   };
 }
 
-/* ─── Particle Field ─── */
-function Particles() {
-  const meshRef = useRef<THREE.Points>(null);
-  const mouseRef = useRef({ x: 0, y: 0 });
+/* ─── Rotating Spiral Galaxy ─── */
+function SpiralGalaxy() {
+  const galaxyRef = useRef<THREE.Points>(null);
+  const haloRef = useRef<THREE.Points>(null);
 
-  const { positions, speeds, sizes } = useMemo(() => {
-    const count = 800;
-    const pos = new Float32Array(count * 3);
-    const spd = new Float32Array(count);
-    const sz = new Float32Array(count);
-    const random = createSeededRandom();
-    for (let i = 0; i < count; i++) {
-      pos[i * 3] = (random() - 0.5) * 20;
-      pos[i * 3 + 1] = (random() - 0.5) * 20;
-      pos[i * 3 + 2] = (random() - 0.5) * 10;
-      spd[i] = 0.2 + random() * 0.8;
-      sz[i] = 1 + random() * 2;
+  const { galaxyPositions, galaxyColors, haloPositions } = useMemo(() => {
+    const particleCount = 2600;
+    const haloCount = 700;
+    const arms = 4;
+    const pos = new Float32Array(particleCount * 3);
+    const colors = new Float32Array(particleCount * 3);
+    const halo = new Float32Array(haloCount * 3);
+    const random = createSeededRandom(20372030);
+
+    for (let i = 0; i < particleCount; i++) {
+      const radius = Math.pow(random(), 0.62) * 8.2;
+      const arm = i % arms;
+      const armAngle = (arm / arms) * Math.PI * 2;
+      const spin = radius * 0.92;
+      const scatter = (random() - 0.5) * (0.35 + radius * 0.13);
+      const angle = armAngle + spin + scatter;
+      const verticalScatter = (random() - 0.5) * (0.18 + radius * 0.035);
+
+      pos[i * 3] = Math.cos(angle) * radius;
+      pos[i * 3 + 1] = verticalScatter;
+      pos[i * 3 + 2] = Math.sin(angle) * radius * 0.72;
+
+      const coreBlend = Math.max(0, 1 - radius / 8.2);
+      colors[i * 3] = 0.12 + coreBlend * 0.95;
+      colors[i * 3 + 1] = 0.64 + coreBlend * 0.3;
+      colors[i * 3 + 2] = 1;
     }
-    return { positions: pos, speeds: spd, sizes: sz };
-  }, []);
 
-  useEffect(() => {
-    const handleMouse = (e: MouseEvent) => {
-      mouseRef.current.x = (e.clientX / window.innerWidth - 0.5) * 20;
-      mouseRef.current.y = -(e.clientY / window.innerHeight - 0.5) * 20;
-    };
-    window.addEventListener('mousemove', handleMouse, { passive: true });
-    return () => window.removeEventListener('mousemove', handleMouse);
+    for (let i = 0; i < haloCount; i++) {
+      const radius = 1.5 + random() * 8.5;
+      const angle = random() * Math.PI * 2;
+      halo[i * 3] = Math.cos(angle) * radius;
+      halo[i * 3 + 1] = (random() - 0.5) * 1.5;
+      halo[i * 3 + 2] = Math.sin(angle) * radius * 0.74;
+    }
+
+    return { galaxyPositions: pos, galaxyColors: colors, haloPositions: halo };
   }, []);
 
   useFrame((_state, delta) => {
-    if (!meshRef.current) return;
-    const geo = meshRef.current.geometry;
-    const posAttr = geo.attributes.position as THREE.BufferAttribute;
-    const arr = posAttr.array as Float32Array;
-
-    for (let i = 0; i < 800; i++) {
-      arr[i * 3 + 1] += speeds[i] * delta * 0.3;
-      if (arr[i * 3 + 1] > 10) arr[i * 3 + 1] = -10;
-
-      const dx = arr[i * 3] - mouseRef.current.x;
-      const dy = arr[i * 3 + 1] - mouseRef.current.y;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < 3) {
-        const force = (3 - dist) * 0.02;
-        arr[i * 3] += (dx / dist) * force;
-        arr[i * 3 + 1] += (dy / dist) * force;
-      }
+    if (galaxyRef.current) {
+      galaxyRef.current.rotation.y += delta * 0.12;
+      galaxyRef.current.rotation.z += delta * 0.025;
     }
-    posAttr.needsUpdate = true;
+    if (haloRef.current) {
+      haloRef.current.rotation.y -= delta * 0.035;
+    }
   });
 
   return (
-    <points ref={meshRef}>
-      <bufferGeometry>
-        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
-        <bufferAttribute attach="attributes-size" args={[sizes, 1]} />
-      </bufferGeometry>
-      <pointsMaterial
-        size={0.05}
-        color="#00D4FF"
-        transparent
-        opacity={0.7}
-        sizeAttenuation
-        blending={THREE.AdditiveBlending}
-        depthWrite={false}
-      />
-    </points>
+    <group rotation={[0.32, 0, -0.2]} scale={1.08}>
+      <points ref={haloRef}>
+        <bufferGeometry>
+          <bufferAttribute attach="attributes-position" args={[haloPositions, 3]} />
+        </bufferGeometry>
+        <pointsMaterial
+          size={0.018}
+          color="#8B9DB8"
+          transparent
+          opacity={0.3}
+          sizeAttenuation
+          blending={THREE.AdditiveBlending}
+          depthWrite={false}
+        />
+      </points>
+      <points ref={galaxyRef}>
+        <bufferGeometry>
+          <bufferAttribute attach="attributes-position" args={[galaxyPositions, 3]} />
+          <bufferAttribute attach="attributes-color" args={[galaxyColors, 3]} />
+        </bufferGeometry>
+        <pointsMaterial
+          size={0.045}
+          transparent
+          opacity={0.9}
+          vertexColors
+          sizeAttenuation
+          blending={THREE.AdditiveBlending}
+          depthWrite={false}
+        />
+      </points>
+    </group>
   );
 }
 
@@ -104,6 +122,39 @@ export default function HeroSection() {
     if (!sectionRef.current || !contentRef.current) return;
 
     const ctx = gsap.context(() => {
+      gsap
+        .timeline({ defaults: { ease: 'power3.out' }, delay: 0.25 })
+        .fromTo(
+          '.hero-overline',
+          { opacity: 0, y: 24 },
+          { opacity: 1, y: 0, duration: 0.55 },
+          0
+        )
+        .fromTo(
+          '.hero-headline',
+          { opacity: 0, y: 44, filter: 'blur(8px)' },
+          { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.75 },
+          0.12
+        )
+        .fromTo(
+          '.hero-subheadline',
+          { opacity: 0, y: 24, filter: 'blur(5px)' },
+          { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.65 },
+          0.34
+        )
+        .fromTo(
+          '.hero-secondary',
+          { opacity: 0, y: 16 },
+          { opacity: 1, y: 0, duration: 0.5 },
+          0.5
+        )
+        .fromTo(
+          '.hero-cta',
+          { opacity: 0, y: 18 },
+          { opacity: 1, y: 0, duration: 0.5, stagger: 0.08 },
+          0.62
+        );
+
       const pinDuration = isMobile ? '150vh' : '300vh';
 
       ScrollTrigger.create({
@@ -123,41 +174,15 @@ export default function HeroSection() {
         },
       });
 
-      tl.fromTo(
-        '.hero-overline',
-        { opacity: 0, y: 30 },
-        { opacity: 1, y: 0, duration: 0.1, ease: 'power2.out' },
-        0
-      )
-        .fromTo(
-          '.hero-headline',
-          { opacity: 0, y: 60 },
-          { opacity: 1, y: 0, duration: 0.15, ease: 'power2.out' },
-          0.05
-        )
-        .fromTo(
-          '.hero-subheadline',
-          { opacity: 0, y: 30, filter: 'blur(4px)' },
-          { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.1, ease: 'power2.out' },
-          0.15
-        )
-        .fromTo(
-          '.hero-secondary',
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 0.1, ease: 'power2.out' },
-          0.2
-        )
-        .fromTo(
-          '.hero-cta',
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 0.1, stagger: 0.05, ease: 'power2.out' },
-          0.25
-        )
-        .to(
-          '.hero-content-group',
-          { opacity: 0, y: -40, duration: 0.2, stagger: 0.02, ease: 'power2.in' },
-          0.7
-        );
+      tl.to(
+        '.hero-content-group',
+        { opacity: 0, y: -40, duration: 0.2, stagger: 0.02, ease: 'power2.in' },
+        0.7
+      ).to(
+        '.hero-galaxy',
+        { opacity: 0.35, scale: 1.12, duration: 0.25, ease: 'power2.inOut' },
+        0.55
+      );
     }, sectionRef);
 
     return () => ctx.revert();
@@ -184,10 +209,10 @@ export default function HeroSection() {
       {/* Radial Glow */}
       <div className="absolute inset-0 hero-glow pointer-events-none" />
 
-      {/* Three.js Particles */}
-      <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 1 }}>
-        <Canvas camera={{ position: [0, 0, 8], fov: 60 }}>
-          <Particles />
+      {/* Three.js Spiral Galaxy */}
+      <div className="hero-galaxy absolute inset-0 pointer-events-none" style={{ zIndex: 1 }}>
+        <Canvas camera={{ position: [0, 1.1, 10], fov: 58 }}>
+          <SpiralGalaxy />
         </Canvas>
       </div>
 
