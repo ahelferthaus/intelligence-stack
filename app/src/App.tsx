@@ -10,9 +10,14 @@ import Timeline from './pages/Timeline';
 import Themes from './pages/Themes';
 import AboutPWRX from './pages/AboutPWRX';
 
+const baseUrl = import.meta.env.BASE_URL;
+const basename = baseUrl === '/' || baseUrl === './'
+  ? undefined
+  : baseUrl.replace(/\/$/, '');
+
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <Layout>
         <Routes>
           <Route path="/" element={<Home />} />

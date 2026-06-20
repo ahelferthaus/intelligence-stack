@@ -23,10 +23,6 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [location.pathname]);
-
   return (
     <nav
       className={`sticky top-0 z-[100] w-full h-[72px] flex items-center glass-nav transition-shadow duration-300 ${
@@ -92,6 +88,7 @@ export default function Navbar() {
               <Link
                 key={link.path}
                 to={link.path}
+                onClick={() => setMobileOpen(false)}
                 className="font-display text-[20px] font-semibold text-[#E8EDF5] hover:text-[#00D4FF] transition-colors"
                 style={{ animationDelay: `${i * 50}ms` }}
               >
@@ -100,6 +97,7 @@ export default function Navbar() {
             ))}
             <Link
               to="/about-pwrx"
+              onClick={() => setMobileOpen(false)}
               className="mt-4 accent-sweep text-white font-body text-[14px] font-semibold px-8 py-3 rounded-lg uppercase tracking-[0.08em]"
             >
               Why PWRX

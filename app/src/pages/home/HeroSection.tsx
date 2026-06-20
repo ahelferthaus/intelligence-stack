@@ -8,6 +8,13 @@ import * as THREE from 'three';
 
 gsap.registerPlugin(ScrollTrigger);
 
+function createSeededRandom(seed = 123456789) {
+  return () => {
+    seed = (1664525 * seed + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  };
+}
+
 /* ─── Particle Field ─── */
 function Particles() {
   const meshRef = useRef<THREE.Points>(null);
@@ -18,12 +25,13 @@ function Particles() {
     const pos = new Float32Array(count * 3);
     const spd = new Float32Array(count);
     const sz = new Float32Array(count);
+    const random = createSeededRandom();
     for (let i = 0; i < count; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 20;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 20;
-      pos[i * 3 + 2] = (Math.random() - 0.5) * 10;
-      spd[i] = 0.2 + Math.random() * 0.8;
-      sz[i] = 1 + Math.random() * 2;
+      pos[i * 3] = (random() - 0.5) * 20;
+      pos[i * 3 + 1] = (random() - 0.5) * 20;
+      pos[i * 3 + 2] = (random() - 0.5) * 10;
+      spd[i] = 0.2 + random() * 0.8;
+      sz[i] = 1 + random() * 2;
     }
     return { positions: pos, speeds: spd, sizes: sz };
   }, []);
@@ -82,10 +90,11 @@ function Particles() {
 export default function HeroSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
 
   useEffect(() => {
-    setIsMobile(window.innerWidth < 768);
     const handleResize = () => setIsMobile(window.innerWidth < 768);
     window.addEventListener('resize', handleResize, { passive: true });
     return () => window.removeEventListener('resize', handleResize);
