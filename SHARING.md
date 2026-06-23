@@ -1,66 +1,37 @@
-# Sharing PWRX
+# Reviewing The Intelligence Stack
 
-## Local launcher
+This site is an educational resource and is **gated on Westwood compliance sign-off**. It is kept
+in a **private** repository and is **not publicly hosted**. Please review it locally.
 
-Double-click `run.bat` in this folder. It installs dependencies if needed, builds the Vite app, opens the browser, and serves the production build at:
+## Run it locally
+
+Double-click `run.bat` in this folder (Windows, Node.js 20+). It installs dependencies, builds the
+app, and serves the production build at:
 
 ```text
 http://127.0.0.1:4173/
 ```
 
-Requirements:
-
-- Windows
-- Node.js 20 or newer
-
-## MOVE37 entry
-
-Use this file path for the "Other" entry:
-
-```text
-C:\Users\ahelfert\Westwood Group\Multi-Asset - Documents\Models\AH Claude Code\PWRX\run.bat
-```
-
-If MOVE37 expects a URL-style link, use:
-
-```text
-file:///C:/Users/ahelfert/Westwood%20Group/Multi-Asset%20-%20Documents/Models/AH%20Claude%20Code/PWRX/run.bat
-```
-
-## Web link for external review
-
-For a colleague outside this machine, a `run.bat` link will not work unless they have the project folder locally. To give a normal web link, deploy the static build in `app/dist` to GitHub Pages, Netlify, Vercel, or an internal static web host.
-
-This repo includes a GitHub Pages workflow at:
-
-```text
-.github/workflows/deploy-pages.yml
-```
-
-After pushing to `main`, enable GitHub Pages in the GitHub repo settings with source set to **GitHub Actions**. If the source is set to "Deploy from a branch", GitHub Pages will serve the repository root and show "File not found" because the Vite app is built from `app/dist`.
-
-Settings path:
-
-```text
-GitHub repo > Settings > Pages > Build and deployment > Source > GitHub Actions
-```
-
-The expected review URL is:
-
-```text
-https://ahelferthaus.github.io/PWRX/
-```
-
-Build command:
+Or manually:
 
 ```powershell
 cd app
-npm.cmd ci
-npm.cmd run build
+npm install
+npm run build
+npm run preview
 ```
 
-Static output folder:
+## Deployment posture (important)
 
-```text
-app/dist
-```
+- The GitHub Pages workflow (`.github/workflows/deploy-pages.yml`) is **manual-only** by design — it
+  will **not** auto-deploy on push. Do **not** enable public hosting until compliance has approved
+  the content.
+- The Vite base path is `/intelligence-stack/` when building for GitHub Pages (`GITHUB_PAGES=true`),
+  otherwise relative (`./`).
+- This project was duplicated from the PWRX site; the original PWRX repo is untouched and this repo
+  has no `origin` remote pointing to it.
+
+## For compliance reviewers
+
+See **`COMPLIANCE_REVIEW.md`** for the content summary, the disclaimer approach, the third-party
+sources used, what was deliberately excluded, and a reviewer checklist.
