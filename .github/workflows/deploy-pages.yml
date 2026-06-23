@@ -1,8 +1,8 @@
-name: Deploy PWRX to GitHub Pages
+name: Deploy The Intelligence Stack to GitHub Pages (manual only)
 
 on:
-  push:
-    branches: [main]
+  # Auto-deploy on push is intentionally DISABLED: this site is gated on
+  # Westwood compliance sign-off. Trigger manually only when approved.
   workflow_dispatch:
 
 permissions:

@@ -12,7 +12,7 @@ cd /d "%APP_DIR%" || (
 )
 
 where node >nul 2>nul || (
-  echo Node.js is required to run PWRX.
+  echo Node.js is required to run The Intelligence Stack.
   echo Install Node.js 20 or newer, then run this file again.
   pause
   exit /b 1
@@ -33,7 +33,7 @@ if not exist "node_modules" (
   )
 )
 
-echo Building PWRX...
+echo Building The Intelligence Stack...
 npm.cmd run build || (
   echo Build failed.
   pause
@@ -41,7 +41,7 @@ npm.cmd run build || (
 )
 
 echo.
-echo Starting PWRX at %URL%
+echo Starting The Intelligence Stack at %URL%
 echo Leave this window open while reviewing the site.
 echo Press Ctrl+C in this window to stop the server.
 echo.

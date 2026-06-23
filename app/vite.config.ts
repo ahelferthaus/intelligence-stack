@@ -5,7 +5,7 @@ import { inspectAttr } from 'plugin-inspect-react-code'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: process.env.GITHUB_PAGES === 'true' ? '/PWRX/' : './',
+  base: process.env.GITHUB_PAGES === 'true' ? '/intelligence-stack/' : './',
   plugins: [inspectAttr(), react()],
   server: {
     port: 3000,
