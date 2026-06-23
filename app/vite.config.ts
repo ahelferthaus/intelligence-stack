@@ -24,6 +24,10 @@ export default defineConfig({
   server: {
     port: 3000,
   },
+  preview: {
+    // Allow access via LAN IP / hostname (e.g. viewing from a phone on the same Wi-Fi).
+    allowedHosts: true,
+  },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
