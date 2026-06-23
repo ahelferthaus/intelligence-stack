@@ -267,7 +267,7 @@ export default function HeroSection() {
             Explore the five layers
           </a>
           <Link
-            to="/themes"
+            to="/thematic-framework"
             className="hero-cta font-body text-[14px] font-medium text-[#00D4FF] border border-[#00D4FF]/40 px-8 py-3.5 rounded-lg hover:bg-[rgba(0,212,255,0.12)] hover:border-[#00D4FF] transition-all duration-200 opacity-0"
           >
             What is thematic investing?

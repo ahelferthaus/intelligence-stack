@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 
 const HeroSection = lazy(() => import('./home/HeroSection'));
 const CakeSection = lazy(() => import('./home/CakeSection'));
+const ExploreSection = lazy(() => import('./home/ExploreSection'));
 
 function SectionFallback() {
   return (
@@ -19,6 +20,9 @@ export default function Home() {
       </Suspense>
       <Suspense fallback={<SectionFallback />}>
         <CakeSection />
+      </Suspense>
+      <Suspense fallback={<SectionFallback />}>
+        <ExploreSection />
       </Suspense>
     </div>
   );
