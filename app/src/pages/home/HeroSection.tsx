@@ -223,45 +223,44 @@ export default function HeroSection() {
       >
         <div className="hero-content-group">
           <p className="hero-overline font-mono text-overline uppercase text-[#00D4FF] mb-6 opacity-0">
-            The AI Infrastructure Supercycle
+            The Intelligence Stack
           </p>
         </div>
 
         <div className="hero-content-group">
           <h1 className="hero-headline font-display text-[36px] md:text-[52px] lg:text-display-hero font-bold text-[#E8EDF5] leading-[1.05] tracking-tight opacity-0">
-            Powering the
+            From electrons
             <br />
-            AI Revolution
+            to intelligence
           </h1>
         </div>
 
         <div className="hero-content-group">
           <p className="hero-subheadline font-body text-body-large text-[#8B9DB8] mt-6 max-w-[720px] mx-auto opacity-0">
-            Artificial Intelligence doesn't run on algorithms alone. It runs on
-            electricity, chips, cooling systems, fiber networks, copper, natural gas,
-            nuclear power, transmission infrastructure and billions of dollars of
-            industrial investment.
+            Artificial intelligence is built in layers — energy, chips, data, models, and the
+            applications you use every day. This is an educational guide to the AI transformation
+            and the thematic opportunities it creates, told one layer at a time.
           </p>
         </div>
 
         <div className="hero-content-group">
           <p className="hero-secondary font-body text-[16px] text-[#4A5E78] mt-4 opacity-0">
-            This is the story of the companies building that future.
+            An educational resource from Westwood Multi-Asset.
           </p>
         </div>
 
         <div className="hero-content-group flex flex-col sm:flex-row items-center justify-center gap-4 mt-12">
           <a
-            href="#ai-is-physical"
+            href="#the-cake"
             className="hero-cta accent-sweep text-white font-body text-[14px] font-semibold px-8 py-3.5 rounded-lg hover:scale-[1.03] hover:brightness-110 transition-all duration-200 uppercase tracking-[0.08em] opacity-0"
           >
-            Explore the Infrastructure
+            Explore the five layers
           </a>
           <Link
-            to="/about-pwrx"
+            to="/themes"
             className="hero-cta font-body text-[14px] font-medium text-[#00D4FF] border border-[#00D4FF]/40 px-8 py-3.5 rounded-lg hover:bg-[rgba(0,212,255,0.12)] hover:border-[#00D4FF] transition-all duration-200 opacity-0"
           >
-            Why PWRX
+            What is thematic investing?
           </Link>
         </div>
       </div>

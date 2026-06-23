@@ -110,4 +110,14 @@
   .card-gradient {
     background: linear-gradient(180deg, rgba(8,16,30,0.9) 0%, rgba(4,11,20,0.95) 100%);
   }
+
+  /* Persistent soft pulse for the energy/foundation layer of the cake */
+  .cake-pulse {
+    animation: cakePulse 3.8s ease-in-out infinite;
+  }
+}
+
+@keyframes cakePulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.6; }
 }

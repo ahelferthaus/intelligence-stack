@@ -1,17 +1,7 @@
 import { lazy, Suspense } from 'react';
 
 const HeroSection = lazy(() => import('./home/HeroSection'));
-const AIIsPhysicalSection = lazy(() => import('./home/AIIsPhysicalSection'));
-const StackPreviewSection = lazy(() => import('./home/StackPreviewSection'));
-const ByTheNumbersSection = lazy(() => import('./home/ByTheNumbersSection'));
-const CompaniesPreviewSection = lazy(() => import('./home/CompaniesPreviewSection'));
-const EnergyPreviewSection = lazy(() => import('./home/EnergyPreviewSection'));
-const DataCentersPreviewSection = lazy(() => import('./home/DataCentersPreviewSection'));
-const InvestmentOpportunitySection = lazy(() => import('./home/InvestmentOpportunitySection'));
-const TimelinePreviewSection = lazy(() => import('./home/TimelinePreviewSection'));
-const InvestmentThemesSection = lazy(() => import('./home/InvestmentThemesSection'));
-const WhyPWRXSection = lazy(() => import('./home/WhyPWRXSection'));
-const DownloadsSection = lazy(() => import('./home/DownloadsSection'));
+const CakeSection = lazy(() => import('./home/CakeSection'));
 
 function SectionFallback() {
   return (
@@ -28,37 +18,7 @@ export default function Home() {
         <HeroSection />
       </Suspense>
       <Suspense fallback={<SectionFallback />}>
-        <AIIsPhysicalSection />
-      </Suspense>
-      <Suspense fallback={<SectionFallback />}>
-        <ByTheNumbersSection />
-      </Suspense>
-      <Suspense fallback={<SectionFallback />}>
-        <StackPreviewSection />
-      </Suspense>
-      <Suspense fallback={<SectionFallback />}>
-        <CompaniesPreviewSection />
-      </Suspense>
-      <Suspense fallback={<SectionFallback />}>
-        <EnergyPreviewSection />
-      </Suspense>
-      <Suspense fallback={<SectionFallback />}>
-        <DataCentersPreviewSection />
-      </Suspense>
-      <Suspense fallback={<SectionFallback />}>
-        <InvestmentOpportunitySection />
-      </Suspense>
-      <Suspense fallback={<SectionFallback />}>
-        <TimelinePreviewSection />
-      </Suspense>
-      <Suspense fallback={<SectionFallback />}>
-        <InvestmentThemesSection />
-      </Suspense>
-      <Suspense fallback={<SectionFallback />}>
-        <WhyPWRXSection />
-      </Suspense>
-      <Suspense fallback={<SectionFallback />}>
-        <DownloadsSection />
+        <CakeSection />
       </Suspense>
     </div>
   );
