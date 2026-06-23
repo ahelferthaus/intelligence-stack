@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { PageShell, PageHero, PageSection, SectionHeader, GlassCard } from '@/components/PagePrimitives';
 import { IllustrativeNote } from '@/components/Compliance';
+import CorrelationExhibit from '@/components/CorrelationExhibit';
 import { themes } from '@/data/themes';
 import { getLayer } from '@/data/layers';
 import { DISCLAIMERS } from '@/data/disclaimers';
@@ -82,6 +83,18 @@ export default function ThematicFramework() {
           ))}
         </div>
         <IllustrativeNote className="mt-6" />
+      </PageSection>
+
+      <PageSection>
+        <SectionHeader
+          eyebrow="Evidence"
+          title="Themes are diversifying choices"
+          subtitle="If the seven themes all moved together, holding several wouldn't add much. They don't — and how they have decoupled is itself revealing."
+          accent="#FF8A4C"
+        />
+        <div className="mt-8">
+          <CorrelationExhibit />
+        </div>
       </PageSection>
 
       <PageSection>
