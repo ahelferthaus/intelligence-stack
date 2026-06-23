@@ -1,143 +1,123 @@
-import { useMemo, useState } from 'react';
-import { Building2, Search } from 'lucide-react';
-import {
-  GlassCard,
-  PageHero,
-  PageSection,
-  PageShell,
-  Pill,
-  SectionHeader,
-} from '@/components/PagePrimitives';
-import { allCompanies, companyCategories, type CompanyCategory } from '@/data/pwrx';
+import { useMemo, useState, type ReactNode } from 'react';
+import { Search } from 'lucide-react';
+import { PageShell, PageHero, PageSection, SectionHeader } from '@/components/PagePrimitives';
+import CompanyCard from '@/components/CompanyCard';
+import { IllustrativeNote } from '@/components/Compliance';
+import { companies, companyCount } from '@/data/companies';
+import { cakeLayers, type LayerId } from '@/data/layers';
+import { themes } from '@/data/themes';
 
-type CategoryFilter = 'All' | CompanyCategory;
+type LayerFilter = 'all' | LayerId;
+
+function Chip({
+  active,
+  onClick,
+  color,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  color: string;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      onClick={onClick}
+      className="rounded-full border px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.07em] transition-all"
+      style={
+        active
+          ? { borderColor: color, backgroundColor: `${color}1f`, color }
+          : { borderColor: 'rgba(0,212,255,0.10)', color: '#8B9DB8' }
+      }
+    >
+      {children}
+    </button>
+  );
+}
 
 export default function Companies() {
-  const [activeCategory, setActiveCategory] = useState<CategoryFilter>('All');
+  const [layer, setLayer] = useState<LayerFilter>('all');
+  const [theme, setTheme] = useState<string>('all');
   const [query, setQuery] = useState('');
 
-  const visibleCompanies = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
-
-    return allCompanies.filter((company) => {
-      const matchesCategory =
-        activeCategory === 'All' || company.category === activeCategory;
-      const matchesQuery =
-        normalizedQuery.length === 0 ||
-        [company.ticker, company.name, company.role, company.focus, company.category]
-          .join(' ')
-          .toLowerCase()
-          .includes(normalizedQuery);
-
-      return matchesCategory && matchesQuery;
+  const visible = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return companies.filter((c) => {
+      const mLayer = layer === 'all' || c.layerId === layer;
+      const mTheme = theme === 'all' || c.themeCodes.includes(theme);
+      const mQuery =
+        q.length === 0 || [c.ticker, c.name, c.role, c.why].join(' ').toLowerCase().includes(q);
+      return mLayer && mTheme && mQuery;
     });
-  }, [activeCategory, query]);
+  }, [layer, theme, query]);
 
   return (
     <PageShell>
       <PageHero
-        eyebrow="Company universe"
-        title="The companies building AI's physical foundation."
-        subtitle="This universe spans semiconductors, networking, servers, electrical equipment, power generation, gas infrastructure, cooling, materials, and connectivity."
-      >
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <GlassCard className="p-5">
-            <p className="font-mono text-[34px] font-bold text-[#00D4FF]">
-              {allCompanies.length}
-            </p>
-            <p className="font-body text-[14px] font-semibold text-[#E8EDF5]">
-              companies tracked
-            </p>
-          </GlassCard>
-          <GlassCard className="p-5">
-            <p className="font-mono text-[34px] font-bold text-[#00E5A0]">
-              {companyCategories.length}
-            </p>
-            <p className="font-body text-[14px] font-semibold text-[#E8EDF5]">
-              infrastructure categories
-            </p>
-          </GlassCard>
-          <GlassCard className="p-5">
-            <p className="font-mono text-[34px] font-bold text-[#F59E0B]">
-              1
-            </p>
-            <p className="font-body text-[14px] font-semibold text-[#E8EDF5]">
-              integrated AI supply chain
-            </p>
-          </GlassCard>
-        </div>
-      </PageHero>
+        eyebrow="Illustrative examples"
+        title="Companies across the five layers."
+        subtitle="A teaching set of companies that illustrate each layer of the AI value chain and the innovation themes that run through it. These are examples to explain the framework — not recommendations, and not a list of holdings."
+      />
 
       <PageSection>
         <SectionHeader
-          eyebrow="Profiles"
-          title="Search and filter the AI infrastructure universe"
-          subtitle="The data below is sourced from the research file currently in the repo. Market values are reference figures, not live prices."
+          eyebrow="Explore"
+          title="Filter the examples"
+          subtitle={`${companyCount} illustrative companies, organized by layer and by innovation theme.`}
         />
 
-        <div className="mt-8 flex flex-col gap-4">
-          <div className="relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[#4A5E78]" size={18} />
-            <input
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search ticker, company, role, or category"
-              className="w-full rounded-lg border border-[rgba(0,212,255,0.12)] bg-[rgba(8,16,30,0.72)] py-3 pl-11 pr-4 font-body text-[#E8EDF5] outline-none transition-colors placeholder:text-[#4A5E78] focus:border-[#00D4FF]"
-            />
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            {(['All', ...companyCategories] as CategoryFilter[]).map((category) => (
-              <button
-                key={category}
-                onClick={() => setActiveCategory(category)}
-                className={`rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-all ${
-                  activeCategory === category
-                    ? 'border-[#00D4FF] bg-[rgba(0,212,255,0.12)] text-[#00D4FF]'
-                    : 'border-[rgba(0,212,255,0.08)] text-[#8B9DB8] hover:border-[rgba(0,212,255,0.28)] hover:text-[#E8EDF5]'
-                }`}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
+        <div className="mt-8 relative">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[#4A5E78]" size={18} />
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search ticker, company, or role"
+            className="w-full rounded-lg border border-[rgba(0,212,255,0.12)] bg-[rgba(8,16,30,0.72)] py-3 pl-11 pr-4 font-body text-[#E8EDF5] outline-none transition-colors placeholder:text-[#4A5E78] focus:border-[#00D4FF]"
+          />
         </div>
 
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-          {visibleCompanies.map((company) => (
-            <GlassCard key={company.ticker} className="p-5 flex flex-col hover:-translate-y-1 transition-all duration-300">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <Pill>{company.ticker}</Pill>
-                  <h2 className="font-display text-heading-2 text-[#E8EDF5] mt-4">
-                    {company.name}
-                  </h2>
-                </div>
-                <Building2 className="text-[#00D4FF] flex-shrink-0" size={24} />
-              </div>
-              <p className="font-body text-[14px] font-semibold text-[#E8EDF5] mt-3">
-                {company.role}
-              </p>
-              <p className="font-mono text-[13px] text-[#00D4FF] mt-2">
-                {company.marketCap} market cap
-              </p>
-              <p className="font-body text-body-small text-[#8B9DB8] mt-3">
-                {company.focus}
-              </p>
-              <ul className="mt-4 space-y-2 flex-1">
-                {company.details.map((detail) => (
-                  <li key={detail} className="flex gap-2 font-body text-body-small text-[#8B9DB8]">
-                    <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#00D4FF] flex-shrink-0" />
-                    {detail}
-                  </li>
-                ))}
-              </ul>
-              <p className="font-mono text-[11px] text-[#4A5E78] mt-5">
-                {company.category}
-              </p>
-            </GlassCard>
+        <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#4A5E78] mt-6 mb-2">
+          By layer
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <Chip active={layer === 'all'} onClick={() => setLayer('all')} color="#00D4FF">
+            All layers
+          </Chip>
+          {cakeLayers
+            .slice()
+            .reverse()
+            .map((l) => (
+              <Chip key={l.id} active={layer === l.id} onClick={() => setLayer(l.id)} color={l.color}>
+                {l.name}
+              </Chip>
+            ))}
+        </div>
+
+        <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#4A5E78] mt-5 mb-2">
+          By theme
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <Chip active={theme === 'all'} onClick={() => setTheme('all')} color="#8B9DB8">
+            All themes
+          </Chip>
+          {themes.map((t) => (
+            <Chip key={t.code} active={theme === t.code} onClick={() => setTheme(t.code)} color={t.color}>
+              {t.name}
+            </Chip>
           ))}
         </div>
+
+        <p className="font-mono text-[11px] text-[#4A5E78] mt-6">{visible.length} shown</p>
+        <div className="mt-4 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          {visible.map((c) => (
+            <CompanyCard key={c.ticker} company={c} />
+          ))}
+        </div>
+        {visible.length === 0 && (
+          <p className="font-body text-[#8B9DB8] mt-8">No matches — try clearing a filter.</p>
+        )}
+
+        <IllustrativeNote className="mt-10" />
       </PageSection>
     </PageShell>
   );

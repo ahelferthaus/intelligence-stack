@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode, CSSProperties } from 'react';
 
 type PageShellProps = {
   children: ReactNode;
@@ -99,9 +99,13 @@ export function PageSection({ children }: PageShellProps) {
   );
 }
 
-export function GlassCard({ children, className = '' }: PageShellProps & { className?: string }) {
+export function GlassCard({
+  children,
+  className = '',
+  style,
+}: PageShellProps & { className?: string; style?: CSSProperties }) {
   return (
-    <div className={`glass-card ${className}`}>
+    <div className={`glass-card ${className}`} style={style}>
       {children}
     </div>
   );

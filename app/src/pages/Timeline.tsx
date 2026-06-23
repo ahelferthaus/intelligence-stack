@@ -7,7 +7,7 @@ import {
   Pill,
   SectionHeader,
 } from '@/components/PagePrimitives';
-import { timelineEvents } from '@/data/pwrx';
+import { timelineEvents } from '@/data/timeline';
 
 export default function Timeline() {
   return (

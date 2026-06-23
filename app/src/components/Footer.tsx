@@ -1,27 +1,22 @@
 import { Link } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
+import { DISCLAIMERS } from '@/data/disclaimers';
 
 const exploreLinks = [
-  { label: 'The Stack', path: '/the-stack' },
+  { label: 'The Cake', path: '/the-cake' },
+  { label: 'AI Transformation', path: '/ai-transformation' },
+  { label: 'Thematic Framework', path: '/thematic-framework' },
   { label: 'Companies', path: '/companies' },
-  { label: 'Energy', path: '/energy' },
-  { label: 'Data Centers', path: '/data-centers' },
-  { label: 'Invest', path: '/investment' },
+];
+
+const learnLinks = [
+  { label: 'What is thematic investing?', path: '/thematic-framework' },
+  { label: 'Methodology', path: '/methodology' },
   { label: 'Timeline', path: '/timeline' },
-  { label: 'Themes', path: '/themes' },
+  { label: 'Why PWRX', path: '/why-pwrx' },
 ];
 
-const resourceLinks = [
-  { label: 'Downloads', path: '/#downloads' },
-  { label: 'Glossary', path: '/about-pwrx' },
-  { label: 'Methodology', path: '/about-pwrx' },
-];
-
-const legalLinks = [
-  { label: 'Disclosures', path: '/about-pwrx' },
-  { label: 'Privacy Policy', path: '/about-pwrx' },
-  { label: 'Terms of Use', path: '/about-pwrx' },
-];
+const legalLinks = [{ label: 'Disclosures', path: '/disclosures' }];
 
 export default function Footer() {
   const footerRef = useRef<HTMLElement>(null);
@@ -39,34 +34,29 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer
-      ref={footerRef}
-      className="w-full bg-[#0C1628] border-t border-[rgba(0,212,255,0.08)]"
-    >
+    <footer ref={footerRef} className="w-full bg-[#0C1628] border-t border-[rgba(0,212,255,0.08)]">
       <div
         className={`max-w-[1280px] mx-auto px-6 py-16 transition-all duration-600 ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-[30px]'
         }`}
       >
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
-          {/* Col 1: Brand */}
+          {/* Brand */}
           <div>
-            <Link
-              to="/"
-              className="font-display text-[20px] font-bold text-[#00D4FF] tracking-tight"
-            >
-              PWRX
+            <Link to="/" className="font-display text-[18px] font-bold tracking-tight">
+              <span className="text-[#E8EDF5]">The </span>
+              <span className="text-[#00D4FF]">Intelligence Stack</span>
             </Link>
             <p className="mt-3 font-body text-[14px] text-[#8B9DB8] leading-relaxed">
-              Powering the AI Revolution
+              From electrons to intelligence
             </p>
             <p className="mt-3 font-body text-[14px] text-[#4A5E78] leading-relaxed max-w-[280px]">
-              The definitive digital experience for understanding AI infrastructure as a
-              decade-long investment supercycle.
+              An educational guide to the AI transformation, organized around a five-layer view of
+              the AI value chain.
             </p>
           </div>
 
-          {/* Col 2: Explore */}
+          {/* Explore */}
           <div>
             <h4 className="font-mono text-[12px] font-semibold uppercase tracking-[0.12em] text-[#E8EDF5] mb-4">
               Explore
@@ -85,13 +75,13 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Col 3: Resources */}
+          {/* Learn */}
           <div>
             <h4 className="font-mono text-[12px] font-semibold uppercase tracking-[0.12em] text-[#E8EDF5] mb-4">
-              Resources
+              Learn
             </h4>
             <ul className="space-y-3">
-              {resourceLinks.map((link) => (
+              {learnLinks.map((link) => (
                 <li key={link.label}>
                   <Link
                     to={link.path}
@@ -104,7 +94,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Col 4: Legal */}
+          {/* Legal */}
           <div>
             <h4 className="font-mono text-[12px] font-semibold uppercase tracking-[0.12em] text-[#E8EDF5] mb-4">
               Legal
@@ -124,15 +114,22 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar */}
+        {/* Compliance footer — persistent site-wide disclaimer */}
         <div className="mt-16 pt-8 border-t border-[rgba(0,212,255,0.08)]">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="font-body text-[11px] leading-relaxed text-[#4A5E78] max-w-[1000px]">
+            {DISCLAIMERS.footer}
+          </p>
+          <div className="mt-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
             <p className="font-body text-[12px] text-[#4A5E78]">
-              &copy; {new Date().getFullYear()} PWRX. All rights reserved.
+              &copy; {new Date().getFullYear()} Westwood. Educational purposes only — not investment
+              advice.
             </p>
-            <p className="font-body text-[12px] text-[#4A5E78] text-center">
-              For educational purposes only. Not investment advice.
-            </p>
+            <Link
+              to="/disclosures"
+              className="font-body text-[12px] text-[#8B9DB8] hover:text-[#00D4FF] transition-colors"
+            >
+              Full disclosures &rarr;
+            </Link>
           </div>
         </div>
       </div>

@@ -1,19 +1,17 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
 import Home from './pages/Home';
-import TheStack from './pages/TheStack';
+import TheCake from './pages/TheCake';
+import AITransformation from './pages/AITransformation';
+import ThematicFramework from './pages/ThematicFramework';
+import Methodology from './pages/Methodology';
 import Companies from './pages/Companies';
-import Energy from './pages/Energy';
-import DataCenters from './pages/DataCenters';
-import Investment from './pages/Investment';
+import WhyPWRX from './pages/WhyPWRX';
 import Timeline from './pages/Timeline';
-import Themes from './pages/Themes';
-import AboutPWRX from './pages/AboutPWRX';
+import Disclosures from './pages/Disclosures';
 
 const baseUrl = import.meta.env.BASE_URL;
-const basename = baseUrl === '/' || baseUrl === './'
-  ? undefined
-  : baseUrl.replace(/\/$/, '');
+const basename = baseUrl === '/' || baseUrl === './' ? undefined : baseUrl.replace(/\/$/, '');
 
 export default function App() {
   return (
@@ -21,14 +19,24 @@ export default function App() {
       <Layout>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/the-stack" element={<TheStack />} />
+          <Route path="/the-cake" element={<TheCake />} />
+          <Route path="/ai-transformation" element={<AITransformation />} />
+          <Route path="/thematic-framework" element={<ThematicFramework />} />
+          <Route path="/methodology" element={<Methodology />} />
           <Route path="/companies" element={<Companies />} />
-          <Route path="/energy" element={<Energy />} />
-          <Route path="/data-centers" element={<DataCenters />} />
-          <Route path="/investment" element={<Investment />} />
+          <Route path="/why-pwrx" element={<WhyPWRX />} />
           <Route path="/timeline" element={<Timeline />} />
-          <Route path="/themes" element={<Themes />} />
-          <Route path="/about-pwrx" element={<AboutPWRX />} />
+          <Route path="/disclosures" element={<Disclosures />} />
+
+          {/* Redirects from the former PWRX routes */}
+          <Route path="/the-stack" element={<Navigate to="/the-cake" replace />} />
+          <Route path="/energy" element={<Navigate to="/the-cake#energy" replace />} />
+          <Route path="/data-centers" element={<Navigate to="/the-cake#data" replace />} />
+          <Route path="/investment" element={<Navigate to="/ai-transformation" replace />} />
+          <Route path="/themes" element={<Navigate to="/thematic-framework" replace />} />
+          <Route path="/about-pwrx" element={<Navigate to="/why-pwrx" replace />} />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Layout>
     </BrowserRouter>

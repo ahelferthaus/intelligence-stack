@@ -3,14 +3,21 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 
 const navLinks = [
-  { label: 'The Stack', path: '/the-stack' },
+  { label: 'The Cake', path: '/the-cake' },
+  { label: 'AI Transformation', path: '/ai-transformation' },
+  { label: 'Thematic Framework', path: '/thematic-framework' },
+  { label: 'Methodology', path: '/methodology' },
   { label: 'Companies', path: '/companies' },
-  { label: 'Energy', path: '/energy' },
-  { label: 'Data Centers', path: '/data-centers' },
-  { label: 'Invest', path: '/investment' },
-  { label: 'Timeline', path: '/timeline' },
-  { label: 'Themes', path: '/themes' },
 ];
+
+function Wordmark() {
+  return (
+    <span className="font-display font-bold tracking-tight text-[15px] md:text-[17px]">
+      <span className="text-[#E8EDF5]">The </span>
+      <span className="text-[#00D4FF]">Intelligence Stack</span>
+    </span>
+  );
+}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -30,21 +37,16 @@ export default function Navbar() {
       }`}
     >
       <div className="w-full max-w-[1280px] mx-auto px-6 flex items-center justify-between">
-        {/* Logo */}
-        <Link
-          to="/"
-          className="font-display text-[20px] font-bold text-[#00D4FF] tracking-tight hover:opacity-80 transition-opacity"
-        >
-          PWRX
+        <Link to="/" className="hover:opacity-80 transition-opacity">
+          <Wordmark />
         </Link>
 
-        {/* Desktop Nav Links */}
-        <div className="hidden lg:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-6">
           {navLinks.map((link) => (
             <Link
               key={link.path}
               to={link.path}
-              className={`relative font-body text-[14px] font-medium transition-colors duration-200 group ${
+              className={`relative font-body text-[13px] font-medium transition-colors duration-200 group ${
                 location.pathname === link.path
                   ? 'text-[#00D4FF]'
                   : 'text-[#8B9DB8] hover:text-[#E8EDF5]'
@@ -53,24 +55,20 @@ export default function Navbar() {
               {link.label}
               <span
                 className={`absolute -bottom-1 left-0 h-[2px] bg-[#00D4FF] transition-all duration-250 ${
-                  location.pathname === link.path
-                    ? 'w-full'
-                    : 'w-0 group-hover:w-full'
+                  location.pathname === link.path ? 'w-full' : 'w-0 group-hover:w-full'
                 }`}
               />
             </Link>
           ))}
         </div>
 
-        {/* CTA Button */}
         <Link
-          to="/about-pwrx"
+          to="/why-pwrx"
           className="hidden lg:block accent-sweep text-white font-body text-[14px] font-semibold px-6 py-2.5 rounded-lg hover:scale-[1.03] hover:brightness-110 transition-all duration-200 uppercase tracking-[0.08em]"
         >
           Why PWRX
         </Link>
 
-        {/* Mobile Hamburger */}
         <button
           className="lg:hidden text-[#E8EDF5] p-2"
           onClick={() => setMobileOpen(!mobileOpen)}
@@ -80,23 +78,21 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Overlay */}
       {mobileOpen && (
         <div className="fixed inset-0 top-[72px] z-[200] bg-[#040B14]/95 backdrop-blur-lg lg:hidden">
-          <div className="flex flex-col items-center pt-12 gap-8">
-            {navLinks.map((link, i) => (
+          <div className="flex flex-col items-center pt-12 gap-7">
+            {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
                 onClick={() => setMobileOpen(false)}
                 className="font-display text-[20px] font-semibold text-[#E8EDF5] hover:text-[#00D4FF] transition-colors"
-                style={{ animationDelay: `${i * 50}ms` }}
               >
                 {link.label}
               </Link>
             ))}
             <Link
-              to="/about-pwrx"
+              to="/why-pwrx"
               onClick={() => setMobileOpen(false)}
               className="mt-4 accent-sweep text-white font-body text-[14px] font-semibold px-8 py-3 rounded-lg uppercase tracking-[0.08em]"
             >

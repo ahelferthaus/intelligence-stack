@@ -216,6 +216,16 @@ export default function HeroSection() {
         </Canvas>
       </div>
 
+      {/* Contrast scrim behind the hero text for legibility over the galaxy */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          zIndex: 5,
+          background:
+            'radial-gradient(ellipse 62% 50% at 50% 46%, rgba(4,11,20,0.66) 0%, rgba(4,11,20,0) 72%)',
+        }}
+      />
+
       {/* Content */}
       <div
         ref={contentRef}
