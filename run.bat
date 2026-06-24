@@ -2,7 +2,7 @@
 setlocal
 
 set "APP_DIR=%~dp0app"
-set "PORT=4173"
+set "PORT=4174"
 set "URL=http://127.0.0.1:%PORT%/"
 
 cd /d "%APP_DIR%" || (

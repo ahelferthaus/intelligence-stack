@@ -1,7 +1,7 @@
 @echo off
 setlocal
 set "APP_DIR=%~dp0app"
-set "PORT=4173"
+set "PORT=4174"
 
 cd /d "%APP_DIR%" || (
   echo Could not find app folder: "%APP_DIR%"
