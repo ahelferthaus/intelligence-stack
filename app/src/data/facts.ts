@@ -32,7 +32,7 @@ export const facts: Fact[] = [
     detail:
       'Up from roughly 4% today. The wide range reflects low-to-high adoption scenarios.',
     source: 'EPRI, Powering Intelligence (2024/2026)',
-    sourceUrl: 'https://www.epri.com/',
+    sourceUrl: 'https://powering-intelligence.epri.com/',
     layerId: 'energy',
   },
   {
@@ -62,7 +62,7 @@ export const facts: Fact[] = [
     detail:
       'Up from a record ~$388B in 2025 (60%+ year over year). Aggregate estimates vary by source and fiscal convention (roughly $630–690B).',
     source: 'CNBC / Reuters reporting, 2026',
-    sourceUrl: 'https://www.cnbc.com/',
+    sourceUrl: 'https://www.cnbc.com/2026/02/06/google-microsoft-meta-amazon-ai-cash.html',
     layerId: 'data',
   },
   {
@@ -94,7 +94,7 @@ export const facts: Fact[] = [
     detail:
       'Google reported processing roughly 3.2 quadrillion tokens per month — about seven times the prior year — illustrating how fast inference demand is scaling.',
     source: 'Google (Sundar Pichai, Google I/O), 2026',
-    sourceUrl: 'https://blog.google/',
+    sourceUrl: 'https://blog.google/technology/ai/',
     layerId: 'models',
   },
   {
@@ -115,7 +115,7 @@ export const facts: Fact[] = [
     detail:
       'Microsoft signed a 20-year power purchase agreement to support restarting the plant (targeted ~2028); Amazon is separately pursuing ~2 GW from Talen’s Susquehanna — examples of AI demand reviving nuclear.',
     source: 'Data Center Dynamics / IEEE Spectrum, 2024–25',
-    sourceUrl: 'https://www.datacenterdynamics.com/',
+    sourceUrl: 'https://www.datacenterdynamics.com/en/news/three-mile-island-nuclear-power-plant-to-return-as-microsoft-signs-20-year-835mw-ai-data-center-ppa/',
     layerId: 'energy',
   },
 ];

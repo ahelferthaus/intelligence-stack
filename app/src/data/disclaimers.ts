@@ -23,6 +23,10 @@ export const DISCLAIMERS = {
   thirdPartyData:
     'Third-party data is provided “as is”; sources are believed reliable but are not guaranteed.',
 
+  // Caveat for the ETF-proxy theme-correlation exhibit.
+  correlationNote:
+    'Theme correlations use third-party ETFs as proxies, for illustration only — they are not the performance of Westwood or of any fund. Indices and ETFs are unmanaged and cannot be invested in directly. Source: Yahoo Finance. Past correlations do not predict future results.',
+
   // Standard risks of thematic investing (used on the Thematic Framework page).
   thematicRisks: [
     'Concentration: thematic portfolios focus on a narrower set of companies and industries than the broad market.',

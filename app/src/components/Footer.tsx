@@ -116,7 +116,10 @@ export default function Footer() {
 
         {/* Compliance footer — persistent site-wide disclaimer */}
         <div className="mt-16 pt-8 border-t border-[rgba(0,212,255,0.08)]">
-          <p className="font-body text-[11px] leading-relaxed text-[#4A5E78] max-w-[1000px]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#8B9DB8] mb-3">
+            Important disclosures
+          </p>
+          <p className="font-body text-[12px] leading-relaxed text-[#9FB0C4] max-w-[1000px]">
             {DISCLAIMERS.footer}
           </p>
           <div className="mt-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">

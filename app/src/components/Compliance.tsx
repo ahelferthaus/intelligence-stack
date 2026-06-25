@@ -1,21 +1,23 @@
 import { DISCLAIMERS } from '@/data/disclaimers';
 
-// Small per-exhibit micro-disclaimer to place under any company list/diagram.
+// Disclosures are kept clearly legible (size + contrast) so they read as
+// "clear and prominent" — a repeated SEC website-exam finding is disclosures
+// that are too small / low-contrast / buried.
+const NOTE = 'font-body text-[12px] leading-relaxed text-[#9FB0C4]';
+
+// Per-exhibit micro-disclaimer to place under any company list/diagram.
 export function IllustrativeNote({ className = '' }: { className?: string }) {
-  return (
-    <p className={`font-body text-[11px] leading-relaxed text-[#4A5E78] italic ${className}`}>
-      {DISCLAIMERS.illustrative}
-    </p>
-  );
+  return <p className={`${NOTE} ${className}`}>{DISCLAIMERS.illustrative}</p>;
 }
 
 // Caveat to place under projections / forecasts.
 export function ForwardLookingNote({ className = '' }: { className?: string }) {
-  return (
-    <p className={`font-body text-[11px] leading-relaxed text-[#4A5E78] ${className}`}>
-      {DISCLAIMERS.forwardLooking}
-    </p>
-  );
+  return <p className={`${NOTE} ${className}`}>{DISCLAIMERS.forwardLooking}</p>;
+}
+
+// Caveat for the ETF-proxy theme-correlation exhibit.
+export function CorrelationNote({ className = '' }: { className?: string }) {
+  return <p className={`${NOTE} ${className}`}>{DISCLAIMERS.correlationNote}</p>;
 }
 
 // "Key takeaways" callout box (an institutional editorial device).
@@ -40,7 +42,7 @@ export function KeyTakeaways({ items, accent = '#00D4FF' }: { items: string[]; a
 // Full persistent disclaimer text (footer + disclosures page).
 export function DisclaimerBlock({ className = '' }: { className?: string }) {
   return (
-    <p className={`font-body text-[12px] leading-relaxed text-[#4A5E78] ${className}`}>
+    <p className={`font-body text-[12px] leading-relaxed text-[#9FB0C4] ${className}`}>
       {DISCLAIMERS.footer}
     </p>
   );

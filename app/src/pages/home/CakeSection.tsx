@@ -43,7 +43,7 @@ export default function CakeSection() {
             </div>
           ))}
         </div>
-        <p className="font-body text-[11px] text-[#4A5E78] mt-4 text-center max-w-[760px] mx-auto">
+        <p className="font-body text-[12px] leading-relaxed text-[#9FB0C4] mt-4 text-center max-w-[760px] mx-auto">
           {DISCLAIMERS.forwardLooking}
         </p>
 

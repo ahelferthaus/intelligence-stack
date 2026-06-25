@@ -9,7 +9,7 @@ import {
   corrToSemis,
   corrAsOf,
 } from '@/data/correlation';
-import { IllustrativeNote } from '@/components/Compliance';
+import { CorrelationNote } from '@/components/Compliance';
 
 const ACCENT = '#FF8A4C';
 const CY = '#22D3EE';
@@ -167,7 +167,7 @@ export default function CorrelationExhibit() {
         </p>
       </div>
 
-      <IllustrativeNote />
+      <CorrelationNote />
     </div>
   );
 }
