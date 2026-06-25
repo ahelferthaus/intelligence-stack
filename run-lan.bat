@@ -17,12 +17,15 @@ where node >nul 2>nul || (
 
 if not exist "node_modules" (
   echo Installing dependencies...
-  npm.cmd ci || ( echo Dependency install failed. & pause & exit /b 1 )
+  call npm.cmd ci || ( echo Dependency install failed. & pause & exit /b 1 )
 )
 
-echo Building The Intelligence Stack...
-npm.cmd run build || ( echo Build failed. & pause & exit /b 1 )
+rem Fast start: only build the first time (or after rebuild.bat clears dist).
+if exist "dist\index.html" goto serve
+echo First run - building The Intelligence Stack ^(about a minute^)...
+call npm.cmd run build || ( echo Build failed. & pause & exit /b 1 )
 
+:serve
 echo.
 echo ============================================================
 echo  VIEW ON YOUR PHONE - phone must be on the SAME Wi-Fi as this PC.
@@ -31,10 +34,11 @@ echo.
 powershell -NoProfile -Command "Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -notlike '127.*' -and $_.IPAddress -notlike '169.254.*' } | ForEach-Object { '     http://' + $_.IPAddress + ':%PORT%/' }"
 echo.
 echo  If Windows Firewall prompts the first time, click ALLOW (Private networks).
+echo  After editing content, run rebuild.bat to refresh.
 echo  Keep this window open while viewing. Press Ctrl+C to stop.
 echo ============================================================
 echo.
 
 start "" "http://127.0.0.1:%PORT%/"
-npm.cmd run preview -- --host 0.0.0.0 --port %PORT% --strictPort
+call npm.cmd run preview -- --host 0.0.0.0 --port %PORT% --strictPort
 pause
