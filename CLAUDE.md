@@ -6,13 +6,13 @@ A thematic-investing **education** site (institutional, compliance-reviewed) **f
 
 ## Non-negotiable guardrails
 
-1. **Compliance first (SEC Marketing Rule 206(4)-1).** This is a regulated asset manager's public-facing educational content. NO performance/returns/alpha/backtests/target numbers anywhere. NO fund AUM, holdings, weights, client materials. Named companies are **illustrative only**, never recommendations — every company exhibit gets an "illustrative purposes only, not a recommendation" disclaimer. Pair every opportunity with risks. Attribute every fact (source + date). **Public hosting is gated on Westwood compliance sign-off** — keep the repo private and preview locally only.
+1. **Compliance first (SEC Marketing Rule 206(4)-1).** This is a regulated asset manager's public-facing educational content. NO performance/returns/alpha/backtests/target numbers anywhere. NO fund AUM, holdings, weights, client materials. Named companies are **illustrative only**, never recommendations — every company exhibit gets an "illustrative purposes only, not a recommendation" disclaimer. Pair every opportunity with risks. Attribute every fact (source + date). **Public hosting is gated on Westwood compliance sign-off** — keep the repo private and preview locally only. **PWRX and WEBAX are registered funds — keep the educational site product-neutral: never name PWRX, WEBAX, or any fund/ticker as a product. Fund marketing is handled separately as fund advertising (Securities Act Rule 482 / Investment Company Act Rule 156; FINRA 2210 if a broker-dealer distributes). "Why PWRX" was reframed to "Why energy is the foundation."**
 2. **No Jordi Visser attribution.** Never name "Jordi Visser" or "Digital Jordi" and never link/reproduce his writings. The 5-layer cake and its theses are presented as **Westwood's / Adrian's own framing** (the cake itself traces to Jensen Huang's public industry framing). The `Jordi/` folder elsewhere is internal source material only.
 3. **Do not touch the original PWRX repo.** This is a separate fork; the `origin` remote was removed deliberately.
 
 ## The 5-layer cake (bottom → top, the site's spine)
 
-1. **Energy, Hardware, Manufacturing & Commodities** — power, grid, cooling, materials. *Foundational layer; hosts the "Why PWRX" callout.*
+1. **Energy, Hardware, Manufacturing & Commodities** — power, grid, cooling, materials. *Foundational layer; see the "Why energy is the foundation" page.*
 2. **Chips, Compute, Storage & Networking** — GPUs, ASICs, HBM, optical.
 3. **Data Infrastructure & Management** — data centers, storage, orchestration.
 4. **Models & AI Platforms** — foundation models, inference, hyperscalers.

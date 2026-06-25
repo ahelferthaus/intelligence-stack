@@ -63,10 +63,10 @@ export default function Navbar() {
         </div>
 
         <Link
-          to="/why-pwrx"
+          to="/energy-foundation"
           className="hidden lg:block accent-sweep text-white font-body text-[14px] font-semibold px-6 py-2.5 rounded-lg hover:scale-[1.03] hover:brightness-110 transition-all duration-200 uppercase tracking-[0.08em]"
         >
-          Why PWRX
+          Why energy
         </Link>
 
         <button
@@ -92,11 +92,11 @@ export default function Navbar() {
               </Link>
             ))}
             <Link
-              to="/why-pwrx"
+              to="/energy-foundation"
               onClick={() => setMobileOpen(false)}
               className="mt-4 accent-sweep text-white font-body text-[14px] font-semibold px-8 py-3 rounded-lg uppercase tracking-[0.08em]"
             >
-              Why PWRX
+              Why energy
             </Link>
           </div>
         </div>

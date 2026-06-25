@@ -6,7 +6,7 @@ import AITransformation from './pages/AITransformation';
 import ThematicFramework from './pages/ThematicFramework';
 import Methodology from './pages/Methodology';
 import Companies from './pages/Companies';
-import WhyPWRX from './pages/WhyPWRX';
+import EnergyFoundation from './pages/EnergyFoundation';
 import Timeline from './pages/Timeline';
 import Disclosures from './pages/Disclosures';
 
@@ -24,7 +24,7 @@ export default function App() {
           <Route path="/thematic-framework" element={<ThematicFramework />} />
           <Route path="/methodology" element={<Methodology />} />
           <Route path="/companies" element={<Companies />} />
-          <Route path="/why-pwrx" element={<WhyPWRX />} />
+          <Route path="/energy-foundation" element={<EnergyFoundation />} />
           <Route path="/timeline" element={<Timeline />} />
           <Route path="/disclosures" element={<Disclosures />} />
 
@@ -34,7 +34,8 @@ export default function App() {
           <Route path="/data-centers" element={<Navigate to="/the-cake#data" replace />} />
           <Route path="/investment" element={<Navigate to="/ai-transformation" replace />} />
           <Route path="/themes" element={<Navigate to="/thematic-framework" replace />} />
-          <Route path="/about-pwrx" element={<Navigate to="/why-pwrx" replace />} />
+          <Route path="/about-pwrx" element={<Navigate to="/energy-foundation" replace />} />
+          <Route path="/why-pwrx" element={<Navigate to="/energy-foundation" replace />} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

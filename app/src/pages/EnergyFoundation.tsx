@@ -6,14 +6,14 @@ import { getLayer } from '@/data/layers';
 
 const energy = getLayer('energy');
 
-export default function WhyPWRX() {
+export default function EnergyFoundation() {
   const energyFacts = factsByLayer('energy');
   return (
     <PageShell>
       <PageHero
-        eyebrow="Why PWRX"
-        title="Power is the foundation."
-        subtitle="At the base of the cake sits energy — generation, the grid, cooling, and the materials that carry electricity. “PWRX” is shorthand for that idea: that the most overlooked part of the AI story may be the power that makes everything above it possible."
+        eyebrow="The foundation"
+        title="Why energy is the foundation."
+        subtitle="At the base of the cake sits energy — generation, the grid, cooling, and the materials that carry electricity. It is the most overlooked part of the AI story: everything above it ultimately runs on power."
         accent={energy.color}
       />
 
@@ -21,7 +21,7 @@ export default function WhyPWRX() {
         <SectionHeader
           eyebrow="The idea"
           title="AI is, increasingly, an electricity problem"
-          subtitle="Software scales almost for free. Power does not. As the AI buildout accelerates, the hard limits are showing up in the physical world — in how much electricity is available, how fast the grid can deliver it, and how long it takes to build new capacity."
+          subtitle="Software scales almost for free. Power does not. As the AI buildout accelerates, the hard limits are showing up in the physical world — how much electricity is available, how fast the grid can deliver it, and how long it takes to build new capacity."
           accent={energy.color}
         />
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -41,24 +41,24 @@ export default function WhyPWRX() {
 
       <PageSection>
         <SectionHeader
-          eyebrow="The lens"
-          title="What “PWRX” stands for"
-          subtitle="It is a way of looking at the AI transformation from the bottom up."
+          eyebrow="Foundation-first"
+          title="Why we start at the bottom"
+          subtitle="Reading the AI transformation from the power up — rather than from the apps down."
           accent={energy.color}
         />
         <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
           {[
             {
-              h: 'Power + everything',
-              b: 'PWRX = power (electricity, generation, the grid) multiplied across the whole AI stack. Every layer above ultimately draws on it.',
+              h: 'Power underpins everything',
+              b: 'Electricity, generation, and the grid sit beneath every layer of the AI stack. Each layer above ultimately draws on the power foundation.',
             },
             {
-              h: 'Foundation-first',
-              b: 'Rather than starting at the application layer everyone sees, this lens starts at the base — where the constraints are most physical and durable.',
+              h: 'The constraints are physical',
+              b: 'Unlike software, the base layer is bounded by turbines, transformers, interconnection queues, and materials — constraints that take years, not weeks, to resolve.',
             },
             {
               h: 'A teaching frame',
-              b: 'PWRX is an educational lens for understanding the energy foundation of AI. It is a way to think, not a product pitch or a recommendation.',
+              b: 'Starting at the energy layer is a way to see where the AI transformation is most constrained — and therefore most consequential. It is an educational lens, not investment advice.',
             },
           ].map((c) => (
             <GlassCard key={c.h} className="p-6" style={{ borderColor: `${energy.color}2e` }}>
@@ -71,13 +71,10 @@ export default function WhyPWRX() {
 
       <PageSection>
         <GlassCard className="p-6 md:p-8" style={{ borderColor: `${energy.color}40` }}>
-          <h2 className="font-display text-heading-1 text-[#E8EDF5]">
-            Where it sits in the cake
-          </h2>
+          <h2 className="font-display text-heading-1 text-[#E8EDF5]">Where it sits in the cake</h2>
           <p className="font-body text-body text-[#8B9DB8] mt-3 max-w-[820px]">
-            “Why PWRX” lives at the foundational energy layer — the widest slab at the base of the
-            stack. Explore that layer to see the sub-themes and illustrative companies that sit on
-            the power foundation.
+            The energy foundation is the widest slab at the base of the stack. Explore that layer to
+            see the sub-themes and illustrative companies that sit on the power foundation.
           </p>
           <Link
             to="/the-cake#energy"

@@ -31,7 +31,7 @@ export const cakeLayers: CakeLayer[] = [
     glow: 'rgba(255, 138, 76, 0.55)',
     tagline: 'The physical foundation — electrons before intelligence.',
     thesis:
-      'AI begins as industry. Before a single model runs, there must be electricity, generation capacity, a grid to move power, cooling to reject heat, land to build on, and raw materials like copper and steel. The economics of artificial intelligence start with atoms — the foundation on which everything above is built. This is also where the “Why PWRX” idea sits: power is the base of the stack.',
+      'AI begins as industry. Before a single model runs, there must be electricity, generation capacity, a grid to move power, cooling to reject heat, land to build on, and raw materials like copper and steel. The economics of artificial intelligence start with atoms — the foundation on which everything above is built, and arguably the most overlooked part of the AI story.',
     subThemes: [
       'Power generation — natural gas, nuclear, renewables, storage',
       'Grid & transmission — transformers, switchgear, substations',

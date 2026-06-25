@@ -31,7 +31,7 @@ export default function TheCake() {
                   {String(layer.index).padStart(2, '0')}
                 </span>
                 <Pill color={layer.color}>Layer {layer.index}</Pill>
-                {layer.id === 'energy' && <Pill color={layer.color}>Why PWRX</Pill>}
+                {layer.id === 'energy' && <Pill color={layer.color}>Foundation</Pill>}
               </div>
               <h2 className="font-display text-[28px] md:text-heading-1 font-bold text-[#E8EDF5] mt-4">
                 {layer.fullName}
@@ -89,18 +89,18 @@ export default function TheCake() {
               {layer.id === 'energy' && (
                 <GlassCard className="p-6 mt-8" style={{ borderColor: `${layer.color}40` }}>
                   <p className="font-mono text-overline uppercase" style={{ color: layer.color }}>
-                    Why PWRX
+                    Why energy is the foundation
                   </p>
                   <p className="font-body text-body text-[#C7D2E0] mt-2 max-w-[820px]">
                     Power sits at the base of the cake — and it is the layer many investors overlook.
-                    &ldquo;Why PWRX&rdquo; explores why the energy foundation may be one of the most
-                    durable parts of the AI story.
+                    Of the seven themes, only energy and infrastructure has stayed correlated with
+                    compute — which is what makes the foundation worth understanding first.
                   </p>
                   <Link
-                    to="/why-pwrx"
+                    to="/energy-foundation"
                     className="inline-block mt-4 font-body text-[14px] font-medium text-[#00D4FF] border border-[#00D4FF]/40 px-6 py-2.5 rounded-lg hover:bg-[rgba(0,212,255,0.12)] transition-all"
                   >
-                    Read &ldquo;Why PWRX&rdquo; &rarr;
+                    Why energy is the foundation &rarr;
                   </Link>
                 </GlassCard>
               )}

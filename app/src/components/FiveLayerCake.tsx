@@ -9,8 +9,8 @@ gsap.registerPlugin(ScrollTrigger);
 type Props = {
   // Each layer links to `${hrefBase}#${id}`.
   hrefBase?: string;
-  // Show the "Why PWRX" tag on the foundational energy layer.
-  showWhyPwrx?: boolean;
+  // Show the "Foundation" tag on the foundational energy layer.
+  showFoundationTag?: boolean;
   className?: string;
 };
 
@@ -20,7 +20,7 @@ type Props = {
 // bottom-to-top on scroll; the energy base keeps a soft pulse.
 export default function FiveLayerCake({
   hrefBase = '/the-cake',
-  showWhyPwrx = true,
+  showFoundationTag = true,
   className = '',
 }: Props) {
   const ref = useRef<HTMLDivElement>(null);
@@ -100,12 +100,12 @@ export default function FiveLayerCake({
                       <h3 className="font-display text-[17px] md:text-[21px] font-bold text-[#E8EDF5]">
                         {layer.name}
                       </h3>
-                      {isEnergy && showWhyPwrx && (
+                      {isEnergy && showFoundationTag && (
                         <span
                           className="font-mono text-[10px] uppercase tracking-[0.1em] rounded-full px-2 py-0.5"
                           style={{ color: layer.color, backgroundColor: `${layer.color}24` }}
                         >
-                          Why PWRX
+                          Foundation
                         </span>
                       )}
                     </div>

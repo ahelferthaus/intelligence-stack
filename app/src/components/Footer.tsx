@@ -13,7 +13,7 @@ const learnLinks = [
   { label: 'What is thematic investing?', path: '/thematic-framework' },
   { label: 'Methodology', path: '/methodology' },
   { label: 'Timeline', path: '/timeline' },
-  { label: 'Why PWRX', path: '/why-pwrx' },
+  { label: 'Why energy is the foundation', path: '/energy-foundation' },
 ];
 
 const legalLinks = [{ label: 'Disclosures', path: '/disclosures' }];
