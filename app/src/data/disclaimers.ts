@@ -1,6 +1,6 @@
 // Compliance language for The Intelligence Stack.
 // NOTE: this site is a regulated asset manager's educational content. Final
-// wording must be ratified by Westwood compliance before any public hosting.
+// wording must be ratified by compliance before any public hosting.
 // See CLAUDE.md guardrails and the SEC Marketing Rule (Rule 206(4)-1).
 
 export const DISCLAIMERS = {
@@ -25,7 +25,7 @@ export const DISCLAIMERS = {
 
   // Caveat for the ETF-proxy theme-correlation exhibit.
   correlationNote:
-    'Theme correlations use third-party ETFs as proxies, for illustration only — they are not the performance of Westwood or of any fund. Indices and ETFs are unmanaged and cannot be invested in directly. Source: Yahoo Finance. Past correlations do not predict future results.',
+    'Theme correlations use third-party ETFs as proxies, for illustration only — they are not the performance of any manager or fund. Indices and ETFs are unmanaged and cannot be invested in directly. Source: Yahoo Finance. Past correlations do not predict future results.',
 
   // Standard risks of thematic investing (used on the Thematic Framework page).
   thematicRisks: [

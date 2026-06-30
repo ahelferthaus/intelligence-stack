@@ -1,5 +1,5 @@
 // The 5-layer "cake" — the AI value chain that is the spine of the site.
-// Presented as Westwood's own educational framing. Bottom (energy) -> top
+// Presented as our own educational framing. Bottom (energy) -> top
 // (applications): the idea is that each layer rests on the one beneath it,
 // and AI ultimately turns electrons (energy) into intelligence (applications).
 
@@ -13,7 +13,7 @@ export type CakeLayer = {
   color: string; // accent color (energy = warm; applications = cool)
   glow: string; // rgba glow used by the cake visualization
   tagline: string;
-  thesis: string; // educational paragraph, Westwood voice, no performance claims
+  thesis: string; // educational paragraph, house voice, no performance claims
   subThemes: string[];
   constraint: { label: string; detail: string }; // the layer's key bottleneck (educational)
   exampleTickers: string[]; // illustrative only — see companies.ts

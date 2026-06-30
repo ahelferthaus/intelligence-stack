@@ -255,7 +255,7 @@ export default function HeroSection() {
 
         <div className="hero-content-group">
           <p className="hero-secondary font-body text-[16px] text-[#4A5E78] mt-4 opacity-0">
-            An educational resource from Westwood Multi-Asset.
+            An educational resource on the AI transformation.
           </p>
         </div>
 

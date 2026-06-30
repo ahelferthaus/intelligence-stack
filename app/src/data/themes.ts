@@ -1,6 +1,6 @@
 import type { LayerId } from './layers';
 
-// The 7 innovation themes — Westwood's working definition of thematic
+// The 7 innovation themes — our working definition of thematic
 // investing, used as the COMPANION lens to the 5-layer cake. These are
 // cross-sector innovation categories (themes differ from GICS sectors).
 // Company examples are illustrative only.
