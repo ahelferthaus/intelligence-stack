@@ -39,6 +39,8 @@ export const companies: IllustrativeCompany[] = [
   { ticker: 'FCX', name: 'Freeport-McMoRan', layerId: 'energy', category: 'Critical materials & equipment', role: 'Copper mining', why: 'Copper is essential to electrification — grids, data centers, and motors all need it.', themeCodes: ['EI', 'II'] },
   { ticker: 'SCCO', name: 'Southern Copper', layerId: 'energy', category: 'Critical materials & equipment', role: 'Copper mining', why: 'A major copper producer; supply constraints matter for the electrification buildout.', themeCodes: ['EI', 'II'] },
   { ticker: 'CAT', name: 'Caterpillar', layerId: 'energy', category: 'Critical materials & equipment', role: 'Construction & mining equipment', why: 'Heavy equipment and power systems used to build facilities and mine the inputs.', themeCodes: ['II'] },
+  { ticker: 'HWM', name: 'Howmet Aerospace', layerId: 'energy', category: 'Critical materials & equipment', role: 'Engineered metals & turbine components', why: 'Engineers advanced alloys and precision components — including parts for the gas turbines that increasingly back AI power demand.', themeCodes: ['II', 'EI'] },
+  { ticker: 'SBGSY', name: 'Schneider Electric', layerId: 'energy', category: 'Grid & electrical equipment', role: 'Electrical distribution & data-center power', why: 'A global leader in electrical distribution and data-center power management — switchgear, busways, and energy systems that move and meter power inside facilities.', themeCodes: ['EI', 'II'] },
 
   // ---------------- Layer 2 — Compute & Chips ----------------
   { ticker: 'NVDA', name: 'NVIDIA', layerId: 'compute', category: 'AI accelerators', role: 'AI accelerators & platform', why: 'Designs the GPUs and CUDA software widely used to train and run AI — central to compute demand.', themeCodes: ['II', 'TI'] },
@@ -50,6 +52,8 @@ export const companies: IllustrativeCompany[] = [
   { ticker: 'LRCX', name: 'Lam Research', layerId: 'compute', category: 'Semiconductor equipment', role: 'Etch & deposition equipment', why: 'Critical processing tools for leading-edge logic and memory, including HBM.', themeCodes: ['II'] },
   { ticker: 'MU', name: 'Micron', layerId: 'compute', category: 'Memory', role: 'High-bandwidth memory', why: 'Supplies the HBM memory AI accelerators depend on — a frequently-tight component.', themeCodes: ['II'] },
   { ticker: 'ANET', name: 'Arista Networks', layerId: 'compute', category: 'Cluster networking', role: 'Data-center switching', why: 'High-speed switching that ties thousands of accelerators into one coherent cluster.', themeCodes: ['II', 'TI'] },
+  { ticker: 'CDNS', name: 'Cadence Design Systems', layerId: 'compute', category: 'Chip-design software (EDA)', role: 'Design-automation software & IP', why: 'Provides the design-automation software and reusable IP used to engineer advanced AI chips — a pick-and-shovel layer beneath the silicon itself.', themeCodes: ['TI', 'II'] },
+  { ticker: 'SNPS', name: 'Synopsys', layerId: 'compute', category: 'Chip-design software (EDA)', role: 'Design-automation software & IP', why: 'Supplies the EDA tools and verification IP chipmakers rely on to design ever-more-complex processors.', themeCodes: ['TI', 'II'] },
 
   // ---------------- Layer 3 — Data Infrastructure ----------------
   { ticker: 'DLR', name: 'Digital Realty', layerId: 'data', category: 'Data centers', role: 'Data-center REIT', why: 'Owns and operates large-scale data centers leased to cloud and enterprise tenants.', themeCodes: ['II', 'TI'] },
@@ -65,11 +69,13 @@ export const companies: IllustrativeCompany[] = [
   { ticker: 'GOOGL', name: 'Alphabet', layerId: 'models', category: 'Cloud & AI platforms', role: 'Cloud, models & infrastructure', why: 'Builds its own models, chips, and cloud — vertically integrated across several layers.', themeCodes: ['TI'] },
   { ticker: 'AMZN', name: 'Amazon', layerId: 'models', category: 'Cloud & AI platforms', role: 'Cloud platform', why: 'AWS provides the cloud infrastructure and services many AI workloads run on.', themeCodes: ['TI', 'EC'] },
   { ticker: 'ORCL', name: 'Oracle', layerId: 'models', category: 'Cloud & AI platforms', role: 'Cloud infrastructure', why: 'Cloud infrastructure capacity contracted for large AI workloads.', themeCodes: ['TI'] },
+  { ticker: 'META', name: 'Meta Platforms', layerId: 'models', category: 'Frontier model builders', role: 'Frontier models & AI infrastructure', why: 'Trains frontier open-weight models and is building out vast AI compute — a platform whose products are powered by, and pull on, every layer below.', themeCodes: ['TI', 'EC'] },
 
   // ---------------- Layer 5 — Applications & Agents ----------------
   { ticker: 'PLTR', name: 'Palantir', layerId: 'applications', category: 'Enterprise software', role: 'Enterprise AI software', why: 'Software for applying AI to enterprise and government data and workflows.', themeCodes: ['TI'] },
   { ticker: 'NOW', name: 'ServiceNow', layerId: 'applications', category: 'Enterprise software', role: 'Workflow automation', why: 'Enterprise workflow automation increasingly infused with AI agents.', themeCodes: ['TI'] },
   { ticker: 'CRM', name: 'Salesforce', layerId: 'applications', category: 'Enterprise software', role: 'Enterprise SaaS & agents', why: 'Customer-platform software extending into AI assistants and agents.', themeCodes: ['TI'] },
+  { ticker: 'TSLA', name: 'Tesla', layerId: 'applications', category: 'Autonomy & robotics', role: 'Autonomous driving & robotics', why: 'Develops driver-assistance and robotics systems — an example of “physical AI,” where models leave the screen to perceive and act in the real world.', themeCodes: ['EC', 'II'] },
 ];
 
 export const companiesByLayer = (id: LayerId): IllustrativeCompany[] =>

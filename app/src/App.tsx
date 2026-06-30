@@ -7,6 +7,7 @@ import ThematicFramework from './pages/ThematicFramework';
 import Methodology from './pages/Methodology';
 import Companies from './pages/Companies';
 import EnergyFoundation from './pages/EnergyFoundation';
+import ThematicCase from './pages/ThematicCase';
 import Timeline from './pages/Timeline';
 import Disclosures from './pages/Disclosures';
 
@@ -25,6 +26,7 @@ export default function App() {
           <Route path="/methodology" element={<Methodology />} />
           <Route path="/companies" element={<Companies />} />
           <Route path="/energy-foundation" element={<EnergyFoundation />} />
+          <Route path="/thematic-case" element={<ThematicCase />} />
           <Route path="/timeline" element={<Timeline />} />
           <Route path="/disclosures" element={<Disclosures />} />
 

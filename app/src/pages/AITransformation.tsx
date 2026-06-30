@@ -50,6 +50,48 @@ export default function AITransformation() {
 
       <PageSection>
         <SectionHeader
+          eyebrow="Where value surfaces"
+          title="Infrastructure first, then the economy built on top"
+          subtitle="Past technology buildouts followed a pattern: the heavy infrastructure goes in first, and the applications that pay for it arrive afterward. With AI, the first commercial waves are already visible — and each one leans back on the layers beneath it."
+          accent="#6366F1"
+        />
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {[
+            {
+              h: 'Advertising & recommendation',
+              b: 'The first place machine learning paid for itself at scale — ranking, targeting, and content recommendation — now being reshaped again by generative tools.',
+            },
+            {
+              h: 'Cloud & data processing',
+              b: 'The meter that turns AI demand into recurring revenue: renting compute, storage, and managed services rather than building them in-house.',
+            },
+            {
+              h: 'Assistants & chat',
+              b: 'Conversational interfaces sold to consumers and enterprises — the most visible face of AI, and a fast-growing subscription base.',
+            },
+            {
+              h: 'Autonomy & robotics',
+              b: 'AI leaving the screen: driver-assistance, warehouse and industrial robotics, and other forms of “physical AI” that perceive and act.',
+            },
+            {
+              h: 'Agentic software',
+              b: 'Tools that do not just answer but take actions, run other tools, and operate continuously — the beginning of the agentic era of enterprise software.',
+            },
+            {
+              h: 'Still the least-developed layer',
+              b: 'Applications are the youngest part of the stack and, many argue, the largest long-run opportunity — but also the most uncertain about where durable value will accrue.',
+            },
+          ].map((c) => (
+            <GlassCard key={c.h} className="p-6" style={{ borderColor: '#6366F12e' }}>
+              <h3 className="font-display text-[18px] font-bold text-[#E8EDF5]">{c.h}</h3>
+              <p className="font-body text-[14px] text-[#8B9DB8] mt-2 leading-relaxed">{c.b}</p>
+            </GlassCard>
+          ))}
+        </div>
+      </PageSection>
+
+      <PageSection>
+        <SectionHeader
           eyebrow="By the numbers"
           title="A sense of scale"
           subtitle="A few third-party figures that illustrate the size and speed of the buildout."

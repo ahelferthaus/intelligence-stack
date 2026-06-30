@@ -26,6 +26,9 @@ echo First run - building The Intelligence Stack ^(about a minute^)...
 call npm.cmd run build || ( echo Build failed. & pause & exit /b 1 )
 
 :serve
+rem Free the port: kill any leftover server still holding it from a previous run.
+powershell -NoProfile -Command "Get-NetTCPConnection -State Listen -LocalPort %PORT% -ErrorAction SilentlyContinue | Select-Object -Expand OwningProcess -Unique | ForEach-Object { Stop-Process -Id $_ -Force -ErrorAction SilentlyContinue }"
+
 echo.
 echo ============================================================
 echo  VIEW ON YOUR PHONE - phone must be on the SAME Wi-Fi as this PC.
@@ -41,4 +44,6 @@ echo.
 
 start "" "http://127.0.0.1:%PORT%/"
 call npm.cmd run preview -- --host 0.0.0.0 --port %PORT% --strictPort
-pause
+rem When the server stops (MOVE37 Stop button or Ctrl+C), close this window so it
+rem releases the log file and leaves nothing behind to block the next launch.
+exit

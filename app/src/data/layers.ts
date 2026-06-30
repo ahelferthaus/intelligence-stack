@@ -118,7 +118,7 @@ export const cakeLayers: CakeLayer[] = [
       detail:
         'As usage shifts from occasional queries to always-on agents, token consumption — and the compute behind it — scales rapidly.',
     },
-    exampleTickers: ['MSFT', 'GOOGL', 'AMZN', 'ORCL', 'NVDA'],
+    exampleTickers: ['MSFT', 'GOOGL', 'AMZN', 'META', 'ORCL', 'NVDA'],
     themeCodes: ['TI', 'II'],
   },
   {

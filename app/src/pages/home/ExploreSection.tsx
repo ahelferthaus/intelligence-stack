@@ -4,6 +4,7 @@ const cards = [
   { to: '/the-cake', title: 'The Cake', desc: 'The five layers of the AI value chain, from the power plant to the prompt.', color: '#22D3EE' },
   { to: '/ai-transformation', title: 'AI Transformation', desc: 'Why AI has become a physical story — and how the constraint keeps moving down the stack.', color: '#6366F1' },
   { to: '/thematic-framework', title: 'Thematic Framework', desc: 'What thematic investing is, our seven innovation themes, and the risks to weigh.', color: '#FF8A4C' },
+  { to: '/thematic-case', title: 'Why Thematic', desc: 'Why an index reflects the past — and how a thematic allocation aims at the future state of the market.', color: '#FF8A4C' },
   { to: '/companies', title: 'Companies', desc: 'Illustrative examples across every layer and theme — educational, not recommendations.', color: '#00E5A0' },
   { to: '/methodology', title: 'Methodology', desc: 'How we define a theme and map a company to a layer — and what this framework is not.', color: '#A855F7' },
   { to: '/energy-foundation', title: 'The energy foundation', desc: 'Power sits at the base of the cake — why the energy foundation may matter most.', color: '#FF8A4C' },

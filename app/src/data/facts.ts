@@ -109,6 +109,17 @@ export const facts: Fact[] = [
     layerId: 'models',
   },
   {
+    id: 'query-energy-10x',
+    metric: '~10×',
+    label: 'Electricity for an AI query vs. a traditional web search',
+    detail:
+      'A generative-AI query is widely estimated to use on the order of ten times the electricity of a conventional web search — a small per-query figure that becomes a major load at billions of queries a day.',
+    source: 'Goldman Sachs Research, 2024',
+    sourceUrl:
+      'https://www.goldmansachs.com/insights/articles/AI-poised-to-drive-160-increase-in-power-demand',
+    layerId: 'energy',
+  },
+  {
     id: 'nuclear-revival',
     metric: '~835 MW',
     label: 'Three Mile Island Unit 1 restart tied to an AI data-center power deal',

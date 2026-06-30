@@ -11,6 +11,7 @@ const exploreLinks = [
 
 const learnLinks = [
   { label: 'What is thematic investing?', path: '/thematic-framework' },
+  { label: 'The case for a thematic allocation', path: '/thematic-case' },
   { label: 'Methodology', path: '/methodology' },
   { label: 'Timeline', path: '/timeline' },
   { label: 'Why energy is the foundation', path: '/energy-foundation' },
