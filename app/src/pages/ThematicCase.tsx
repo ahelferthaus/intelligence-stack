@@ -6,26 +6,28 @@ import { DISCLAIMERS } from '@/data/disclaimers';
 const ACCENT = '#FF8A4C';
 
 // Market-structure facts (not performance). Sourced + attributed inline.
+// COMPLIANCE: figures move over time — re-verify each against the cited primary
+// source (and refresh the "as of" dates) immediately before any publication.
 const indexFacts = [
   {
-    metric: '~41%',
-    label: 'Share of the S&P 500 held by its 10 largest companies (end-2025)',
-    detail: 'Roughly double a decade earlier — a level of concentration that means a broad-market index is, increasingly, a bet on a handful of past winners.',
-    source: 'S&P Dow Jones Indices / RBC Wealth Management, 2025',
-    sourceUrl: 'https://www.rbcwealthmanagement.com/en-us/insights/the-great-narrowing-sp-500-concentration',
+    metric: '~40%',
+    label: 'Share of the S&P 500 held by its 10 largest companies',
+    detail: 'A record near 40.7% at the end of 2025, up from a 18–23% range that held from 1990 to 2015 — meaning a broad-market index is, increasingly, a concentrated bet on a handful of past winners.',
+    source: 'S&P Dow Jones Indices, 2025',
+    sourceUrl: 'https://www.spglobal.com/spdji/en/indices/equity/sp-500-top-10-index/',
   },
   {
-    metric: '~39% vs ~4%',
-    label: 'Information Technology vs. Energy share of the S&P 500',
-    detail: 'Technology now sits near an all-time-high weight while energy is near a modern low — a near-mirror-image of the 1980s, when energy was the largest sector.',
-    source: 'S&P Dow Jones Indices, 2026',
-    sourceUrl: 'https://www.spglobal.com/spdji/en/indices/equity/sp-500/',
+    metric: '~36% vs ~3%',
+    label: 'Information Technology vs. Energy — GICS sector weight in the S&P 500',
+    detail: 'Technology is the largest sector and energy among the smallest — a near-mirror image of the early 1980s, when energy was the largest. (Broader "tech," counting names GICS files under Communication Services and Consumer Discretionary, is larger still.)',
+    source: 'S&P Dow Jones Indices, GICS sector weights (as of mid-2026)',
+    sourceUrl: 'https://www.spglobal.com/spdji/en/documents/performance-reports/dashboard-us-sector.pdf',
   },
   {
     metric: '~53 of 500',
     label: 'Original 1957 members still in the S&P 500 today',
-    detail: 'The rest were replaced through mergers, decline, and creative destruction — a reminder that index membership reflects the past, and the future composition is always being rewritten.',
-    source: 'S&P Dow Jones Indices, 2024',
+    detail: 'Down from 86 as recently as the index’s 50th anniversary in 2007 (per S&P); the rest were replaced through mergers, decline, and creative destruction — a reminder that index membership reflects the past, and the future composition is always being rewritten.',
+    source: 'S&P Dow Jones Indices (50th-anniversary review, 2007) and later compilations',
     sourceUrl: 'https://www.spglobal.com/spdji/en/indices/equity/sp-500/',
   },
 ];
